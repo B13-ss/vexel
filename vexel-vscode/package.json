@@ -1,0 +1,39 @@
+{
+  "name": "vexel-language",
+  "displayName": "VEXEL Language",
+  "description": "Syntax highlighting and file icons for VEXEL source files.",
+  "version": "0.1.0",
+  "publisher": "vexel",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "vexel",
+        "aliases": ["VEXEL", "vexel"],
+        "extensions": [".vx"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vexel",
+        "scopeName": "source.vexel",
+        "path": "./syntaxes/vexel.tmLanguage.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "vexel-file-icons",
+        "label": "VEXEL File Icons",
+        "path": "./themes/vexel-icon-theme.json"
+      }
+    ]
+  }
+}

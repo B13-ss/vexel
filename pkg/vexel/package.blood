@@ -1,0 +1,6 @@
+/// VEXEL facade over Blood's built-in structured logging and trace spans.
+Package {
+    name: "vexel"
+    src: "."
+    caps: [.Clock]
+}

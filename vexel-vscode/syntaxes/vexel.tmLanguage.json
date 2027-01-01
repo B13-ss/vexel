@@ -1,0 +1,83 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "VEXEL",
+  "scopeName": "source.vexel",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#attributes" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#numbers" },
+    { "include": "#calls" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "match": "///.*", "name": "comment.line.documentation.vexel" },
+        { "match": "//.*", "name": "comment.line.double-slash.vexel" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "r(#*)\"",
+          "end": "\"\\1",
+          "name": "string.quoted.double.raw.vexel"
+        },
+        {
+          "begin": "\"\"\"",
+          "end": "\"\"\"",
+          "name": "string.quoted.triple.vexel"
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.vexel",
+          "patterns": [
+            { "match": "\\\\([\"\\\\nrt0]|x[0-9a-fA-F]{2}|u\\{[0-9a-fA-F]+\\})", "name": "constant.character.escape.vexel" },
+            { "match": "\\$\\{[^}]*\\}|\\$[A-Za-z_][A-Za-z0-9_]*", "name": "variable.interpolation.vexel" }
+          ]
+        },
+        { "match": "'(\\\\.|[^'\\\\])'", "name": "constant.character.vexel" }
+      ]
+    },
+    "attributes": {
+      "match": "@[A-Za-z_][A-Za-z0-9_.]*",
+      "name": "entity.name.attribute.vexel"
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(fn|struct|enum|trait|impl|service|layer|type|test|prop|namespace|pub|priv|mut|move|view|linear|shareable|extern|default)\\b",
+          "name": "storage.type.vexel"
+        },
+        {
+          "match": "\\b(if|else|match|for|while|loop|break|continue|return|fail|catch|try|handle|resume|defer|errdefer|provide|from|needs|fails|requires|ensures|where|as|is|in)\\b",
+          "name": "keyword.control.vexel"
+        },
+        {
+          "match": "\\b(true|false|self|Self)\\b",
+          "name": "constant.language.vexel"
+        }
+      ]
+    },
+    "types": {
+      "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+      "name": "entity.name.type.vexel"
+    },
+    "numbers": {
+      "match": "\\b(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|[0-9][0-9_]*(?:\\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9_]+)?)\\b",
+      "name": "constant.numeric.vexel"
+    },
+    "calls": {
+      "match": "\\b[a-z_][A-Za-z0-9_]*(?=\\s*\\()",
+      "name": "entity.name.function.vexel"
+    },
+    "operators": {
+      "match": "->|=>|==|!=|<=|>=|&&|\\|\\||\\?\\?|[+*/%&|^!~=<>-]",
+      "name": "keyword.operator.vexel"
+    }
+  }
+}

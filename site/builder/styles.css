@@ -2,14 +2,14 @@
 
 @layer base {
   :root {
-    --bg: #0b0909;
-    --surface: #131010;
-    --elevated: #1d1818;
-    --line: #2b2424;
-    --ink: #f3efe6;
-    --muted: #9c938d;
-    --accent: #e01e32;
-    --ember: #ff4254;
+    --bg: #0B0D14;
+    --surface: #151926;
+    --elevated: #1B2132;
+    --line: #262D40;
+    --ink: #F2F5FF;
+    --muted: #929CB4;
+    --accent: #00F0FF;
+    --ember: #7000FF;
     --ok: #58c48a;
     --mono: ui-monospace, "JetBrains Mono", "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, monospace;
     --display: "Anton", "Arial Narrow", Impact, sans-serif;

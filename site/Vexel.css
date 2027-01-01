@@ -1,0 +1,50 @@
+/* VEXEL palette overlay for the existing server-rendered and hydrated exhibits. */
+:root {
+  --bs-ground: #0B0D14;
+  --bs-surface: #151926;
+  --bs-surface-2: #1B2132;
+  --bs-rule: #262D40;
+  --bs-rule-strong: #35405A;
+  --bs-red: #00F0FF;
+  --bs-red-bright: #7000FF;
+  --bs-ink: #F2F5FF;
+  --bs-ink-body: #C3CADB;
+  --bs-ink-2: #929CB4;
+  --bs-ink-3: #68738C;
+}
+
+html:has(.blood-sheet),
+body:has(.blood-sheet) {
+  background: #0B0D14;
+}
+
+.blood-sheet {
+  --bs-ground: #0B0D14;
+  --bs-surface: #151926;
+  --bs-surface-2: #1B2132;
+  --bs-rule: #262D40;
+  --bs-rule-strong: #35405A;
+  --bs-red: #00F0FF;
+  --bs-red-bright: #7000FF;
+  --bs-ink: #F2F5FF;
+  --bs-ink-body: #C3CADB;
+  --bs-ink-2: #929CB4;
+  --bs-ink-3: #68738C;
+  background: #0B0D14;
+}
+
+.bs-root,
+.bs-panel,
+.bs-card,
+.bs-install,
+.bs-terminal,
+.bs-chart,
+.bs-code,
+.bs-out {
+  background-color: #151926;
+}
+
+.blood-sheet :is(button, [role="tab"], [role="radio"]):focus-visible,
+.blood-sheet a:focus-visible {
+  outline-color: #00F0FF;
+}

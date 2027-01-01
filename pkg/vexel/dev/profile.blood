@@ -1,0 +1,40 @@
+/// Development-only timing helpers that compose with the standard clock and log services.
+namespace vexel.dev
+
+/// A monotonic timer that can report elapsed nanoseconds or milliseconds.
+pub struct Profile {
+    priv timer: std.time.Timer,
+}
+
+/// Starts a profile timer using the provided monotonic clock.
+pub fn Profile.start() -> Profile needs { std.sys.Clock } {
+    Profile { timer: std.time.Timer.start() }
+}
+
+/// Returns nanoseconds elapsed since the profile started.
+pub fn Profile.elapsed_ns(p: Profile) -> u64 needs { std.sys.Clock } {
+    p.timer.elapsed_ns()
+}
+
+/// Returns whole milliseconds elapsed since the profile started.
+pub fn Profile.elapsed_ms(p: Profile) -> u64 needs { std.sys.Clock } {
+    p.timer.elapsed_ms()
+}
+
+/// Runs `body` in a named span and emits its elapsed time at the end, including on failure.
+pub fn profile<R: ?Discard>(
+    name: str,
+    body: || -> R from { body } fails E,
+) -> R needs { std.Log, std.sys.Clock } fails E {
+    let timer = Profile.start()
+    let span = std.Log.span(name, [.Str("profile", name)])
+    defer {
+        std.Log.debug("profile finished", [
+            .Str("name", name),
+            .Uint("elapsed_ns", timer.elapsed_ns()),
+        ])
+        span.end()
+    }
+    errdefer span.mark_error()
+    body()?
+}

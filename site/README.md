@@ -20,4 +20,4 @@ Outputs `site/dist/assets/` and `site/dist/worker/` (matching `site/thermite.js`
 - `seq/` — lazy `blood-seq.wasm` (48 kHz stereo `INFINITE BLOOD` AudioWorklet synth, Run #1).
 - `anime_seq/` — lazy `blood-anime-seq.wasm` (48 kHz stereo `HEMO ANIME OP` AudioWorklet synth, Run #2).
 - `builder/` — static site generator (`/` SSR, `/changelog.html` from `../releases`, `/404.html`).
-- `*.css`, `public/`, `vendor/landing-base/` — stylesheets, self-hosted fonts, audio, stickers, and `highlight.ts` (still read by `compiler/syntax/editor_drift_tests.blood`).
+- `*.css`, `public/`, `assets/`, `vendor/landing-base/` — VEXEL palette overlay and logo, stylesheets, self-hosted fonts, audio, stickers, and `highlight.ts` (still read by `compiler/syntax/editor_drift_tests.blood`).

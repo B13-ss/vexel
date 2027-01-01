@@ -1,0 +1,22 @@
+/// VEXEL names for the standard structured logging and span APIs.
+namespace vexel
+
+/// Emits a trace event.
+pub fn trace(msg: str, fields: [std.log.Field] = []) needs { std.Log } {
+    std.Log.trace(msg, fields)
+}
+
+/// Emits a debug event.
+pub fn debug(msg: str, fields: [std.log.Field] = []) needs { std.Log } {
+    std.Log.debug(msg, fields)
+}
+
+/// Emits an informational event.
+pub fn info(msg: str, fields: [std.log.Field] = []) needs { std.Log } {
+    std.Log.info(msg, fields)
+}
+
+/// Opens an informational span. The returned span must be ended or scoped with `defer`.
+pub fn span(name: str, fields: [std.log.Field] = []) -> std.log.Span needs { std.Log } {
+    std.Log.span(name, fields)
+}

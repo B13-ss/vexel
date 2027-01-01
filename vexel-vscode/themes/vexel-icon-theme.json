@@ -1,0 +1,10 @@
+{
+  "iconDefinitions": {
+    "_file_vexel": {
+      "iconPath": "../icons/vexel.svg"
+    }
+  },
+  "fileExtensions": {
+    "vx": "_file_vexel"
+  }
+}

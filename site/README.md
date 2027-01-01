@@ -1,6 +1,6 @@
-# blood-lang.org
+# VEXEL website
 
-Built in pure Blood on [`anomalyco/blood-web`](https://github.com/anomalyco/blood-web) and deployed to Cloudflare Workers + Static Assets with Thermite (`thermite.js`).
+The VEXEL website is served on the existing `blood-lang.org` host. It is built in Blood on [`anomalyco/blood-web`](https://github.com/anomalyco/blood-web) and deployed to Cloudflare Workers + Static Assets with Thermite (`thermite.js`).
 
 ## Build
 

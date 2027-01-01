@@ -31,9 +31,8 @@ priv struct ClArchive {
 }
 
 priv const CL_REPO: str = "https://github.com/anomalyco/blood"
+priv const CL_VEXEL_REPO: str = "https://github.com/B13-ss/vexel"
 priv const CL_DISCORD: str = "https://discord.gg/blood-lang"
-priv const CL_DROP_BOX: str = "354 297.48 316 450.54"
-priv const CL_DROP_PATH: str = "M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z"
 priv const CL_ANTON_LEFT: str = "16.266951347123424"
 priv const CL_ANTON_WIDTH: str = "969.9711443942965"
 priv const CL_ANTON_CAP: str = "347.19"
@@ -593,11 +592,7 @@ priv fn cl_push_ink(mut out: std.bytes.Bytes) {
 }
 
 priv fn cl_push_lockup(mut out: std.bytes.Bytes) {
-    out.push_str("        <div class=\"cl-lockup-bar\">\n          <a class=\"cl-lockup\" href=\"./\" aria-label=\"Back to Blood\" title=\"blood-lang.org\">\n            <svg class=\"cl-lockup-drop\" viewBox=\"")
-    out.push_str(CL_DROP_BOX)
-    out.push_str("\" fill=\"currentColor\" aria-hidden=\"true\">\n              <path d=\"")
-    out.push_str(CL_DROP_PATH)
-    out.push_str("\"/>\n            </svg>\n            <svg class=\"cl-lockup-word\" viewBox=\"")
+    out.push_str("        <div class=\"cl-lockup-bar\">\n          <a class=\"cl-lockup\" href=\"./\" aria-label=\"Back to VEXEL\" title=\"VEXEL\">\n            <img class=\"cl-lockup-logo\" src=\"./assets/vexel-logo.svg\" alt=\"\"/>\n            <svg class=\"cl-lockup-word\" viewBox=\"")
     out.push_str(CL_ANTON_LEFT)
     out.push_str(" 0 ")
     out.push_str(CL_ANTON_WIDTH)
@@ -605,8 +600,8 @@ priv fn cl_push_lockup(mut out: std.bytes.Bytes) {
     out.push_str(CL_ANTON_CAP)
     out.push_str("\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n              <text x=\"0\" y=\"")
     out.push_str(CL_ANTON_CAP)
-    out.push_str("\" textLength=\"1000\" lengthAdjust=\"spacingAndGlyphs\" font-size=\"404\" fill=\"currentColor\">BLOOD</text>\n            </svg>\n          </a>\n          <nav class=\"cl-folio\" aria-label=\"Site\">\n            <a href=\"./\">home</a>\n            <a href=\"")
-    out.push_str(CL_REPO)
+    out.push_str("\" textLength=\"1000\" lengthAdjust=\"spacingAndGlyphs\" font-size=\"404\" fill=\"currentColor\">VEXEL</text>\n            </svg>\n          </a>\n          <nav class=\"cl-folio\" aria-label=\"Site\">\n            <a href=\"./\">home</a>\n            <a href=\"")
+    out.push_str(CL_VEXEL_REPO)
     out.push_str("\" target=\"_blank\" rel=\"noopener\">github")
     out.push_str(CL_OUT_ARROW)
     out.push_str("</a>\n            <a href=\"")

@@ -134,17 +134,24 @@ test "bench_gpu_restart clamps only newly appearing rows" {
 
 // ── Hero star polling ────────────────────────────────────────────────────────
 
+test "hero setup links to VEXEL and keeps the supported compiler commands" {
+    assert HERO_STAR_REPO == "https://github.com/B13-ss/vexel"
+    assert hero_cmd_text(0u32).contains("https://github.com/B13-ss/vexel")
+    assert hero_cmd_text(0u32).contains("compiler CLI is blood")
+    assert hero_cmd_text(1u32).contains("blood new hello")
+}
+
 test "hero star polling parses readings, rejects regressions and schedules rechecks" {
     assert (hero_star_parse_iso_ms("1970-01-01T00:00:00.000Z") ?? -1i64) == 0i64
-    let t_old = hero_star_parse_iso_ms("2026-12-28T06:00:00.000Z") ?? -1i64
-    let t_new = hero_star_parse_iso_ms("2026-12-28T07:00:00.500Z") ?? -1i64
+    let t_old = hero_star_parse_iso_ms("2027-01-01T12:00:00.000Z") ?? -1i64
+    let t_new = hero_star_parse_iso_ms("2027-01-01T13:00:00.500Z") ?? -1i64
     assert t_new - t_old == 3600500i64
     assert (hero_star_parse_iso_ms("not-a-date") ?? -1i64) == -1i64
 
-    let parsed = hero_star_parse_reading("{\"stars\":18000,\"updatedAt\":\"2026-12-28T07:00:00.000Z\",\"stale\":true}")
+    let parsed = hero_star_parse_reading("{\"stars\":18000,\"updatedAt\":\"2027-01-01T14:00:00.000Z\",\"stale\":true}")
     let parsed_ok = false
     if parsed is .Some(r) {
-        parsed_ok = r.stars == 18000u64 && r.updated_at == "2026-12-28T07:00:00.000Z" && r.stale
+        parsed_ok = r.stars == 18000u64 && r.updated_at == "2027-01-01T14:00:00.000Z" && r.stale
     }
     assert parsed_ok
 
@@ -154,7 +161,7 @@ test "hero star polling parses readings, rejects regressions and schedules reche
 
     st.in_flight = true
     st.is_recheck = false
-    let older = "{\"stars\":99999,\"updatedAt\":\"2026-12-28T06:00:00.000Z\",\"stale\":false}"
+    let older = "{\"stars\":99999,\"updatedAt\":\"2027-01-01T13:00:00.000Z\",\"stale\":false}"
     assert !hero_star_on_fetch_ok(mut st, 200u32, older, false, true, false, mut cmds)
     assert st.stars == seed
     assert st.timer_mode == 1u8 && pt_has_timeout(cmds, HERO_STAR_TIMER_REQ, "30000")
@@ -162,7 +169,7 @@ test "hero star polling parses readings, rejects regressions and schedules reche
     cmds.clear()
     st.in_flight = true
     st.is_recheck = false
-    let stale_low = "{\"stars\":100,\"updatedAt\":\"2026-12-28T07:00:00.000Z\",\"stale\":true}"
+    let stale_low = "{\"stars\":100,\"updatedAt\":\"2027-01-01T14:00:00.000Z\",\"stale\":true}"
     assert !hero_star_on_fetch_ok(mut st, 200u32, stale_low, false, true, false, mut cmds)
     assert st.stars == seed
     assert st.timer_mode == 2u8 && pt_has_timeout(cmds, HERO_STAR_RECHECK_REQ, "3500")
@@ -171,7 +178,7 @@ test "hero star polling parses readings, rejects regressions and schedules reche
     st.in_flight = true
     st.is_recheck = false
     let higher = seed + 42u64
-    let fresh_hi = "{\"stars\":${higher},\"updatedAt\":\"2026-12-28T07:05:00.000Z\",\"stale\":false}"
+    let fresh_hi = "{\"stars\":${higher},\"updatedAt\":\"2027-01-01T14:05:00.000Z\",\"stale\":false}"
     assert hero_star_on_fetch_ok(mut st, 200u32, fresh_hi, false, true, false, mut cmds)
     assert st.stars == higher
     assert st.timer_mode == 1u8 && pt_has_timeout(cmds, HERO_STAR_TIMER_REQ, "30000")

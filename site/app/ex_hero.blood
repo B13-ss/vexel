@@ -1,4 +1,4 @@
-/// Hero exhibit: exact blood-lang.org hero header with ink-field shader, corner bar,
+/// Hero exhibit: VEXEL hero header with ink-field shader, corner bar,
 /// lockup, stamps, agent/terminal tabs, copy command and sound toggle.
 namespace bl_app
 
@@ -628,7 +628,7 @@ pub fn hero_draw(s: HeroState, mut v: web.View<HeroMsg>) {
         hero_lockup(s, mut v)
         v.h1 { v =>
             v.class("bs-sr-only")
-            v.text("Blood: a stupidly fast language for building anything")
+            v.text("VEXEL: a stupidly fast language for building anything")
         }
         v.div { v =>
             v.class("bs-hero-sub")
@@ -701,19 +701,13 @@ priv fn hero_lockup(s: HeroState, mut v: web.View<HeroMsg>) {
         v.class("bs-lockup")
         v.id("bs-hero-wordmark")
         if s.kawaii { v.attr("data-hemo-hidden", "1") }
-        let lstyle: str = if s.kawaii { "--bs-lockup-caps:3.695;visibility:hidden" } else { "--bs-lockup-caps:3.695" }
+        let lstyle: str = if s.kawaii { "--bs-lockup-caps:4;visibility:hidden" } else { "--bs-lockup-caps:4" }
         v.style_attr(lstyle)
-        v.svg_el("svg", { v =>
-            v.class("bs-lockup-drop")
-            v.attr("viewBox", "354 297.48 316 450.54")
-            v.attr("fill", "currentColor")
-            v.attr("aria-hidden", "true")
-            v.svg_path("M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z")
-        })
+        v.img("./assets/vexel-logo.svg", "", { v => v.class("bs-lockup-drop bs-lockup-logo") })
         v.span { v =>
             v.class("bs-lockup-mark")
             v.attr("role", "img")
-            v.attr("aria-label", "Blood")
+            v.attr("aria-label", "VEXEL")
             v.svg_el("svg", { v =>
                 v.class("bs-lockup-word")
                 v.attr("viewBox", "16.266951347123424 0 969.9711443942965 347.19")
@@ -727,7 +721,7 @@ priv fn hero_lockup(s: HeroState, mut v: web.View<HeroMsg>) {
                     v.attr("lengthAdjust", "spacingAndGlyphs")
                     v.attr("font-size", "404")
                     v.attr("fill", "currentColor")
-                    v.text("BLOOD")
+                    v.text("VEXEL")
                 })
             })
         }
@@ -758,7 +752,7 @@ priv fn hero_warning(mut v: web.View<HeroMsg>) {
     v.p { v =>
         v.class("hero-warning")
         v.strong { v => v.text("early pre-alpha.") }
-        v.text(" cryptography and TLS are unaudited. do not use them in production.")
+        v.text(" the current compiler toolchain is Blood; cryptography and TLS are unaudited. do not use them in production.")
     }
 }
 
@@ -846,18 +840,18 @@ priv fn hero_agent_url(mut v: web.View<HeroMsg>) {
         v.class("start-url")
         v.text("https://github.com/")
         v.wbr()
-        v.text("anomalyco/")
+        v.text("B13-ss/")
         v.wbr()
-        v.text("blood")
+        v.text("vexel")
     }
 }
 
 priv fn hero_agent_line(mut v: web.View<HeroMsg>) {
     v.span { v =>
         v.class("start-line")
-        v.text("Set up Blood from ")
+        v.text("Set up VEXEL from ")
         hero_agent_url(mut v)
-        v.text(" and read its skill.")
+        v.text(". The current compiler CLI is blood; read skills/blood/SKILL.md.")
     }
 }
 
@@ -900,7 +894,7 @@ priv fn hero_actions(s: HeroState, mut v: web.View<HeroMsg>) {
 
 priv fn hero_cmd_text(tab: u32) -> str {
     if tab == 0u32 {
-        "Set up Blood from https://github.com/anomalyco/blood and read its skill."
+        "Set up VEXEL from https://github.com/B13-ss/vexel. The current compiler CLI is blood; read skills/blood/SKILL.md."
     } else {
         "curl -fsSL https://blood-lang.org/install.sh | sh\nexport PATH=\"$$HOME/.blood/bin:$$PATH\"\nblood new hello && cd hello && blood test && blood run"
     }

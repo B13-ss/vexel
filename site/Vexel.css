@@ -33,6 +33,15 @@ body:has(.blood-sheet) {
   background: #0B0D14;
 }
 
+.bs-lockup-logo {
+  width: var(--bs-cap);
+  height: var(--bs-cap);
+  aspect-ratio: 1;
+  flex: none;
+  margin: 0 calc(var(--bs-cap) * 0.2) 0 0;
+  object-fit: contain;
+}
+
 .bs-root,
 .bs-panel,
 .bs-card,

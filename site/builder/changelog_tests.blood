@@ -17,6 +17,13 @@ priv fn t_overlay_err(json: str, expected: str) -> str {
     }
 }
 
+test "changelog header brands VEXEL and links to its repository" {
+    let html = cl_render_page(t_local())
+    assert html.contains("Back to VEXEL")
+    assert html.contains("VEXEL</text>")
+    assert html.contains("https://github.com/B13-ss/vexel")
+}
+
 test "overlay prefers checked-in files and adds only newer published stable releases" {
     let raw = std.bytes.Bytes.new()
     raw.push_str("[")

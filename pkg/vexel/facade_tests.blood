@@ -1,0 +1,16 @@
+namespace vexel
+
+test "VEXEL event helpers forward through the standard log service" {
+    provide { std.Log.Null } {
+        vexel.trace("trace event")
+        vexel.debug("debug event")
+        vexel.info("info event")
+    }
+}
+
+test "VEXEL span helper returns a span that can be ended" {
+    provide { std.Log.Null } {
+        let span = vexel.span("facade test")
+        span.end()
+    }
+}

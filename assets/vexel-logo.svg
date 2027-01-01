@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">VEXEL</title>
+  <defs>
+    <linearGradient id="vexel" x1="42" y1="38" x2="213" y2="218" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00F0FF"/>
+      <stop offset="1" stop-color="#7000FF"/>
+    </linearGradient>
+    <linearGradient id="cube" x1="128" y1="113" x2="185" y2="185" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00F0FF"/>
+      <stop offset="1" stop-color="#7000FF"/>
+    </linearGradient>
+  </defs>
+  <path d="m128 10 105 60v116l-105 60L23 186V70L128 10Z" fill="#0B0D14" stroke="url(#vexel)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m128 10 105 60-105 61L23 70 128 10Z" fill="url(#vexel)" fill-opacity=".16"/>
+  <path d="m65 85 34 1 29 58 29-58 34-1-63 116L65 85Z" fill="url(#vexel)"/>
+  <path d="m128 130 38-22 38 22v44l-38 22-38-22v-44Z" fill="url(#cube)" fill-opacity=".94"/>
+  <path d="m128 130 38 22 38-22-38-22-38 22Z" fill="#B5FCFF"/>
+  <path d="m128 130 38 22v44l-38-22v-44Z" fill="#00AFCB"/>
+  <path d="m166 152 38-22v44l-38 22v-44Z" fill="#7000FF"/>
+</svg>

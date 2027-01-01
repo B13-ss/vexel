@@ -1,0 +1,7 @@
+/// Development tracing and elapsed-time profiling helpers over `std.Log` and `std.time`.
+Package {
+    name: "vexel.dev"
+    src: "."
+    caps: [.Clock]
+    test_caps: [.Clock]
+}

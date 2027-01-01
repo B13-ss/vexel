@@ -1,9 +1,9 @@
 /// Hero Star on GitHub button: live star count, 3D ruby star shader (Star.ts) and SVG fallback.
 namespace bl_app
 
-pub const HERO_STAR_SEED: u64 = 17382u64
-pub const HERO_STAR_SEED_UPDATED_AT: str = "2026-12-28T06:52:00.000Z"
-pub const HERO_STAR_REPO: str = "https://github.com/anomalyco/blood"
+pub const HERO_STAR_SEED: u64 = 2u64
+pub const HERO_STAR_SEED_UPDATED_AT: str = "2027-01-01T13:07:47.000Z"
+pub const HERO_STAR_REPO: str = "https://github.com/B13-ss/vexel"
 
 pub const HERO_STAR_FETCH_REQ: u32 = 32u32
 pub const HERO_STAR_TIMER_REQ: u32 = 33u32

@@ -1,23 +1,23 @@
-# Blood
+# VEXEL
 
-> A stupidly fast language for building anything. Blood is memory-safe and has no garbage collector. It is in early pre-alpha, with no backward compatibility before 1.0. Cryptography and TLS are unaudited. Do not use them in production.
+> A stupidly fast language project built on the Blood compiler foundation. The current compiler CLI is `blood` and its source files use `.blood`; VEXEL `.vx` editor support and the `pkg/vexel` facade are additive. This is early pre-alpha, with no backward compatibility before 1.0. Cryptography and TLS are unaudited. Do not use them in production.
 
-## Install
+## Current toolchain
 
-Follow the [README](https://github.com/anomalyco/blood#readme). It lists the supported platforms and prerequisites. Prebuilt compilers are on [GitHub Releases](https://github.com/anomalyco/blood/releases). If there is no archive for your platform, stop and say so.
+Follow the [VEXEL README](https://github.com/B13-ss/vexel#readme) for project context and the [Blood README](https://github.com/anomalyco/blood#readme) for supported platforms and compiler prerequisites. Prebuilt compilers are on [GitHub Releases](https://github.com/anomalyco/blood/releases).
 
-Ask before running an installer. Then check the toolchain with a new project:
+The current CLI and install process are still named Blood:
 
     blood --version
     blood new hello && cd hello && blood check && blood test && blood build && blood run
 
 ## Editors
 
-Setup for VS Code, Zed, Neovim and Sublime Text is in [`editors/`](https://github.com/anomalyco/blood/blob/HEAD/editors/README.md). `blood lsp` is the language server.
+VEXEL `.vx` highlighting and file icons are in [`vexel-vscode/`](https://github.com/B13-ss/vexel/tree/HEAD/vexel-vscode). The current compiler's other editor setup is in [`editors/`](https://github.com/anomalyco/blood/blob/HEAD/editors/README.md); `blood lsp` is its language server.
 
 ## Working with an agent
 
-Read `skills/blood/SKILL.md` in the [repository](https://github.com/anomalyco/blood) before writing Blood. The same directory contains examples and references. `blood guide` explains the syntax and core rules. `blood guide std` lists the standard library. After an edit, run `blood check` and `blood test`.
+Read `skills/blood/SKILL.md` in the [VEXEL repository](https://github.com/B13-ss/vexel) before editing compiler sources. `blood guide` explains the current syntax and core rules. After an edit, run `blood check` and `blood test`.
 
 ## Checked examples
 

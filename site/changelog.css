@@ -166,7 +166,7 @@ html, body {
 
 .cl-lockup:hover,
 .cl-lockup:focus-visible {
-  color: #f23652;
+  color: #7000FF;
 }
 
 .cl-lockup svg {
@@ -177,16 +177,20 @@ html, body {
   filter: url(#bs-ink);
 }
 
-.cl-lockup-drop {
+.cl-lockup-logo {
+  display: block;
+  width: var(--bs-cap);
   height: var(--bs-cap);
-  aspect-ratio: 316 / 450.54;
+  flex: none;
   margin-right: calc(var(--bs-cap) * 0.2);
+  object-fit: contain;
 }
 
 .cl-lockup-word {
   height: var(--bs-cap);
   aspect-ratio: 969.97 / 347.19;
   font-family: var(--bs-wordmark);
+  filter: url(#bs-ink);
 }
 
 .cl-folio {

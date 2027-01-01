@@ -64,7 +64,7 @@ test "install.sh proxies to raw GitHub install script" {
 test "/api/stars 405, fetch, fresh reply, and stale fallback" {
     let get_req = t_req("GET", "https://blood-lang.org/api/stars", "blood-lang.org", "/api/stars", "", "blood-lang.org", false)
     let fetch_enc = bl_worker.handle_start(get_req).encode()
-    assert fetch_enc.starts_with("FETCH 1 60 GET https://api.github.com/repos/anomalyco/blood\n")
+    assert fetch_enc.starts_with("FETCH 1 60 GET https://api.github.com/repos/B13-ss/vexel\n")
     assert fetch_enc.contains("H:Accept:application/vnd.github+json\n")
     assert fetch_enc.contains("H:User-Agent:blood-lang.org\n")
     assert fetch_enc.contains("H:x-bw-bearer-env:GITHUB_TOKEN\n")
@@ -95,7 +95,7 @@ test "/api/stars 405, fetch, fresh reply, and stale fallback" {
     assert fresh_enc.starts_with("REPLY 200\n")
     assert fresh_enc.ends_with("\n\n{\"stars\":12345,\"updatedAt\":\"2026-12-27T12:00:00Z\"}")
 
-    let seed_json = "{\"stars\":17382,\"updatedAt\":\"2026-12-28T06:52:00.000Z\",\"stale\":true}"
+    let seed_json = "{\"stars\":2,\"updatedAt\":\"2027-01-01T13:07:47.000Z\",\"stale\":true}"
     let stale_enc = bl_worker.handle_fetch_reply(get_req, 1u32, 403u32, "").encode()
     assert stale_enc.starts_with("REPLY 200\n")
     assert stale_enc.contains(seed_json)
@@ -114,7 +114,7 @@ test "/api/stars 405, fetch, fresh reply, and stale fallback" {
     assert huge_enc.contains(seed_json)
 
     let no_ts_enc = bl_worker.handle_fetch_reply(get_req, 1u32, 200u32, "{\"stargazers_count\":50}").encode()
-    assert no_ts_enc.ends_with("\n\n{\"stars\":50,\"updatedAt\":\"2026-12-28T06:52:00.000Z\"}")
+    assert no_ts_enc.ends_with("\n\n{\"stars\":50,\"updatedAt\":\"2027-01-01T13:07:47.000Z\"}")
 
     let head_req = t_req("HEAD", "https://blood-lang.org/api/stars", "blood-lang.org", "/api/stars", "", "blood-lang.org", false)
     assert bl_worker.handle_start(head_req).encode().starts_with("FETCH 1 60 GET ")
